@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Talentless Browser \u00b7 Snapshot lab"
+abstract: "Shows what a browser agent reads after a click: a text snapshot of the page and only the lines that changed. The demo is one offline HTML file."
+authors:
+  - name: "Talentless Studio"
+    website: "https://talentless.studio/en/"
+    city: "Almaty"
+    country: "KZ"
+repository-code: "https://github.com/Talentless-Studio/talentless-browser"
+url: "https://talentless.studio/en/open-source/"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-24
