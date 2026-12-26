@@ -1,28 +1,39 @@
 # Talentless Browser · Snapshot lab
 
-**Fix the second bug. Which button changed?**
+**The button still exists. Does it still fix the right bug?**
 
-This is the page snapshot engine from Talentless Browser, paired with a tiny offline inbox. It shows the text an agent receives after a person changes the page.
+A tiny offline inbox runs the [DOM snapshot engine](inpage.ts) from Talentless Browser. Each row has a **Fix** button. We save the second one, shuffle the inbox and see which record would receive the click.
 
-[**Download the offline demo**](https://github.com/Talentless-Studio/talentless-browser/releases/download/v0.1.0/demo.html) and open it locally.
+![After the list reuses its buttons, e2 belongs to Clipped subtitle. The saved click is skipped.](preview.png)
 
-![Bug inbox and the first snapshot](preview.png)
+## Try both swaps
 
-## Build it yourself
+From this directory on `main`, run the following with Node 24. It needs no dependencies or server.
 
-Run `node build.mjs` with Node 24, then open `demo.html` in your browser. Everything runs inside that file. The six bugs are fictional.
+```sh
+node build.mjs
+```
 
-1. Note the reference for **Missing badge**. Click its **Fix** button.
-2. Compare the removed line with its replacement. Does the button keep its reference?
-3. Click **Look again** without editing anything. Then click **Reset** to start over.
+Open the rebuilt **demo.html** in a browser. The [original v0.1.0 download](https://github.com/Talentless-Studio/talentless-browser/releases/download/v0.1.0/demo.html) and the file before rebuilding show only the first experiment with label changes.
 
-The engine reads visible DOM nodes and labels. It keeps a previous snapshot for each reader in the document. It can return the whole page when a change is too large. A new document starts over. References describe elements, so a virtualized row can change its meaning even if the DOM node survives.
+1. Find **Missing badge** in row 2. Its button has reference `e2`.
+2. Choose **Move rows**, then **Try saved e2**. The whole row moved. Missing badge is now done.
+3. Choose **Reset**, **Reuse buttons**, then **Try saved e2**. The order looks the same as in step 2. This time the action is skipped. Both bugs are still open.
 
-Try adding a reordered list to the fixture. If a reference follows the wrong item, share a small HTML example built with made-up data.
+| After the swap | Row 1 | Row 2 | Saved reference |
+| --- | --- | --- | --- |
+| Move the DOM nodes | Missing badge · e2 | Clipped subtitle · e1 | Matches |
+| Change the records in place | Missing badge · e1 | Clipped subtitle · e2 | Wrong record |
 
-The demo contains no browser profile, login flow, extension, remote control or model connection.
+You can also click any **Fix** button directly. **Look again** shows what changed since the last snapshot. A second reader powers the reference map so it never consumes the first reader’s diff.
 
-Use fictional data. Page text, URLs and field values can contain sensitive information. Never paste a private snapshot into a public issue.
+## Where the check lives
+
+The engine resolves the reference to an element. The [inbox](demo.template.html) separately saves a fictional record ID. Before using the saved button it checks the current row’s `data-record`. Try giving both bugs the same title. The IDs still distinguish them.
+
+A real list can refresh again between a read and a write. For actions with consequences the service can check the expected ID and version when committing the update. For a Python example with missing and duplicate IDs, see [Talentless Control](https://github.com/Talentless-Studio/talentless-control/blob/main/identity.py).
+
+This example has no browser profile, login, extension, remote control or model connection. Please use invented data when sharing examples. Page text, URLs and field values can contain sensitive information.
 
 ---
 
